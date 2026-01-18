@@ -1,6 +1,6 @@
 
 
-<?php $__env->startSection('title', 'Layanan - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET'); ?>
+<?php $__env->startSection('title', 'Layanan'); ?>
 <?php $__env->startSection('description', 'Daftar kategori layanan: Pengujian, Kalibrasi, Sertifikasi, Konsultansi, Inspeksi, dll.'); ?>
 
 <?php $__env->startSection('content'); ?>

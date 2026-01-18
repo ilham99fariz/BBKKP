@@ -1,6 +1,6 @@
 
 
-<?php $__env->startSection('title', __('common.standards_title') . ' - BBSPJIKKP'); ?>
+<?php $__env->startSection('title', __('common.standards_title')); ?>
 <?php $__env->startSection('description', __('common.standards_subtitle')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -54,7 +54,8 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="<?php echo e(asset('images/standarpelayanan.png')); ?>" alt="<?php echo e(__('common.standards_card_standard_title')); ?>"
+                        <img src="<?php echo e(asset('images/standarpelayanan.png')); ?>"
+                            alt="<?php echo e(__('common.standards_card_standard_title')); ?>"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
@@ -90,12 +91,15 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="<?php echo e(asset('images/tarifpelayanan.jpg')); ?>" alt="<?php echo e(__('common.standards_card_tariff_title')); ?>"
+                        <img src="<?php echo e(asset('images/tarifpelayanan.jpg')); ?>"
+                            alt="<?php echo e(__('common.standards_card_tariff_title')); ?>"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('common.standards_card_tariff_title')); ?></h2>
+                            <?php echo e(__('common.standards_card_tariff_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1"><?php echo e(__('common.standards_card_tariff_desc')); ?></p>
                     </div>
                 </div>
@@ -106,12 +110,15 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="<?php echo e(asset('images/tarifpercepatan.jpg')); ?>" alt="<?php echo e(__('common.standards_card_acceleration_title')); ?>"
+                        <img src="<?php echo e(asset('images/tarifpercepatan.jpg')); ?>"
+                            alt="<?php echo e(__('common.standards_card_acceleration_title')); ?>"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('common.standards_card_acceleration_title')); ?></h2>
+                            <?php echo e(__('common.standards_card_acceleration_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1"><?php echo e(__('common.standards_card_acceleration_desc')); ?></p>
                     </div>
                 </div>
@@ -127,7 +134,9 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('common.standards_card_spm_title')); ?></h2>
+                            <?php echo e(__('common.standards_card_spm_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1"><?php echo e(__('common.standards_card_spm_desc')); ?></p>
                     </div>
                 </div>
@@ -143,7 +152,9 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('forms.survey_title')); ?></h2>
+                            <?php echo e(__('forms.survey_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1"><?php echo e(__('forms.survey_description')); ?></p>
                     </div>
                 </div>

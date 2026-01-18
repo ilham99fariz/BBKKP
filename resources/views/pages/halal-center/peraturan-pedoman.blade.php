@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Peraturan dan Pedoman Halal - BBSPJIKP')
+@section('title', 'Peraturan dan Pedoman Halal')
 @section('description', 'Regulasi dan panduan terkait sertifikasi halal di LPH BBSPJIKP')
 
 @section('content')

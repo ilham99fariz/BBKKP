@@ -1,7 +1,7 @@
 
 
-<?php $__env->startSection('title', 'Tentang Kami - BBSPJIKP'); ?>
-<?php $__env->startSection('description', 'Informasi lengkap tentang Balai Besar Standardisasi dan Pelayanan Jasa Industri Kulit, Plastik, dan Karet'); ?>
+<?php $__env->startSection('title', 'Tentang Kami'); ?>
+<?php $__env->startSection('description', 'Informasi lengkap mengenai lembaga dan tugasnya'); ?>
 
 <?php $__env->startSection('content'); ?>
     <!-- Hero Section with Background -->

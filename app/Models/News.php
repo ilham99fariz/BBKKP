@@ -15,6 +15,10 @@ class News extends Model
         'slug',
         'excerpt',
         'content',
+        'title_translations',
+        'slug_translations',
+        'excerpt_translations',
+        'content_translations',
         'image',
         'is_published',
         'published_at',
@@ -26,6 +30,10 @@ class News extends Model
     protected $casts = [
         'is_published' => 'boolean',
         'published_at' => 'datetime',
+        'title_translations' => 'array',
+        'slug_translations' => 'array',
+        'excerpt_translations' => 'array',
+        'content_translations' => 'array',
     ];
 
     /**
@@ -46,6 +54,23 @@ class News extends Model
                 $news->slug = Str::slug($news->title);
             }
         });
+    }
+
+    /**
+     * Get translation helper
+     */
+    public function getTranslation(string $field, ?string $locale = null)
+    {
+        $locale = $locale ?? app()->getLocale();
+        $transKey = $field . '_translations';
+        $trans = $this->{$transKey} ?? [];
+
+        if (is_array($trans) && array_key_exists($locale, $trans) && $trans[$locale]) {
+            return $trans[$locale];
+        }
+
+        // fallback to legacy field
+        return $this->{$field} ?? null;
     }
 
     /**

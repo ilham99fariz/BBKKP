@@ -134,8 +134,8 @@
                                                 <p class="text-xs text-gray-500">{{ round($attachment->file_size / 1024 / 1024, 2) }} MB</p>
                                             </div>
                                         </div>
-                                        <a href="{{ $attachment->getFileUrlAttribute() }}" target="_blank" 
-                                           class="text-xs text-blue-600 hover:text-blue-800">Lihat</a>
+                                                     <button type="button" onclick="openPdfPreview('{{ $attachment->getFileUrlAttribute() }}')"
+                                                         class="text-xs text-blue-600 hover:text-blue-800 bg-transparent border-0 p-0">Preview</button>
                                     </div>
                                 @endforeach
                                 <p class="text-xs text-gray-500 mt-2">Untuk mengganti file, upload file baru di bawah. File lama akan otomatis terhapus.</p>
@@ -329,4 +329,68 @@
         }
     </script>
 @endsection
+
+@push('scripts')
+    <!-- Admin PDF Preview Modal (Halal Center style) -->
+    <div id="adminPdfModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-5xl h-[90vh] relative overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">PDF Preview</h3>
+                <div class="flex items-center gap-2">
+                    <button id="adminPdfDownloadBtn" type="button" class="hidden sm:inline-flex items-center px-3 py-1 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                        <i class="fas fa-download mr-2"></i>Save
+                    </button>
+                    <button id="adminPdfOpenBtn" onclick="adminOpenPdfInNewTab()" class="inline-flex items-center px-3 py-1 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                        <i class="fas fa-external-link-alt mr-2"></i>Open
+                    </button>
+                    <button onclick="adminClosePdfPreview()" class="flex-shrink-0 inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <iframe id="adminPdfFrame" src="" class="flex-1 w-full" style="border: none;"></iframe>
+        </div>
+    </div>
+
+    <script>
+        let adminCurrentPdfUrl = null;
+        function openPdfPreview(url) {
+            // reuse same function name for front-end; admin view will call this
+            adminCurrentPdfUrl = url;
+            const frame = document.getElementById('adminPdfFrame');
+            frame.src = url + '#zoom=100';
+            document.getElementById('adminPdfModal').classList.remove('hidden');
+
+            const dl = document.getElementById('adminPdfDownloadBtn');
+            const openBtn = document.getElementById('adminPdfOpenBtn');
+            if (dl) {
+                dl.classList.remove('hidden');
+                dl.onclick = function (e) { e.preventDefault(); adminDownloadPdf(); };
+            }
+            if (openBtn) openBtn.dataset.url = url;
+        }
+
+        function adminClosePdfPreview() {
+            adminCurrentPdfUrl = null;
+            document.getElementById('adminPdfModal').classList.add('hidden');
+            const frame = document.getElementById('adminPdfFrame'); if (frame) frame.src = '';
+            const dl = document.getElementById('adminPdfDownloadBtn'); if (dl) { dl.classList.add('hidden'); dl.onclick = null; }
+        }
+
+        function adminOpenPdfInNewTab() {
+            const url = adminCurrentPdfUrl || document.getElementById('adminPdfOpenBtn').dataset.url; if (!url) return; window.open(url, '_blank', 'noopener');
+        }
+
+        async function adminDownloadPdf() {
+            const url = adminCurrentPdfUrl || document.getElementById('adminPdfOpenBtn').dataset.url; if (!url) return;
+            try {
+                const resp = await fetch(url, { method: 'GET', mode: 'cors' }); if (!resp.ok) throw new Error('Network response was not ok');
+                const blob = await resp.blob(); const filename = (url.split('/').pop() || 'document.pdf').split('?')[0]; const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = blobUrl; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(blobUrl), 20000);
+            } catch (err) { console.warn('Admin programmatic download failed, opening in new tab. Error:', err); window.open(url, '_blank', 'noopener'); }
+        }
+    </script>
+@endpush
 

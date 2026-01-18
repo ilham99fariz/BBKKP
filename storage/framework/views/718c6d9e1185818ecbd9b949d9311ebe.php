@@ -1,6 +1,6 @@
 
 
-<?php $__env->startSection('title', 'Beranda - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET'); ?>
+<?php $__env->startSection('title', 'Beranda'); ?>
 <?php $__env->startSection('description',
     'Menyediakan layanan standardisasi dan pelayanan jasa industri berkualitas tinggi untuk
     mendukung perkembangan industri nasional'); ?>

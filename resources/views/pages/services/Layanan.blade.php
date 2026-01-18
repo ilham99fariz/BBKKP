@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
+@section('title', 'Layanan')
 @section('description', 'Daftar kategori layanan: Pengujian, Kalibrasi, Sertifikasi, Konsultansi, Inspeksi, dll.')
 
 @section('content')
@@ -109,7 +109,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_guidance_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_guidance_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_guidance_desc') }}</p>
                     </div>
                 </div>
@@ -124,7 +125,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_inspection_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_inspection_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_inspection_desc') }}</p>
                     </div>
                 </div>
@@ -139,7 +141,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_verification_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_verification_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_verification_desc') }}</p>
                     </div>
                 </div>
@@ -154,7 +157,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_proficiency_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_proficiency_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_proficiency_desc') }}</p>
                     </div>
                 </div>
@@ -169,7 +173,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_training_title') }}
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_training_title') }}
                         </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_training_desc') }}</p>
                     </div>
@@ -185,7 +190,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_reference_title') }}
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_reference_title') }}
                         </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_reference_desc') }}</p>
                     </div>
@@ -201,7 +207,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('common.services_card_education_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('common.services_card_education_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('common.services_card_education_desc') }}</p>
                     </div>
                 </div>

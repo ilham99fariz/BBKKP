@@ -68,19 +68,42 @@
                             <div class="mt-8 mb-8">
                                 @foreach ($pdfFiles as $pdf)
                                     <div class="mb-6">
-                                        <div class="flex items-center justify-between mb-3">
-                                            <h3 class="text-lg font-bold text-gray-900">
-                                                <i class="fas fa-file-pdf text-red-600 mr-2"></i>{{ $pdf->original_name }}
-                                            </h3>
-                                            <a href="{{ $pdf->getFileUrlAttribute() }}" target="_blank" 
-                                               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">
-                                                <i class="fas fa-download mr-2"></i> Download
-                                            </a>
-                                        </div>
-                                        <iframe src="{{ $pdf->getFileUrlAttribute() }}" 
-                                                class="w-full border-2 border-gray-200 rounded-lg shadow-lg"
-                                                style="height: 800px; min-height: 600px;">
-                                        </iframe>
+                                        @php
+                                            $isSpmPage = false;
+                                            if (isset($page->category) && strtolower($page->category) === 'spm') {
+                                                $isSpmPage = true;
+                                            }
+                                            if (!$isSpmPage && isset($page->type) && strtolower($page->type) === 'standar-pelayanan') {
+                                                $isSpmPage = true;
+                                            }
+                                            if (!$isSpmPage && isset($page->slug) && stripos($page->slug, 'spm') !== false) {
+                                                $isSpmPage = true;
+                                            }
+                                            if (!$isSpmPage && isset($pdf->original_name) && (stripos($pdf->original_name, 'spm') !== false || stripos($pdf->original_name, 'standar pelayanan') !== false)) {
+                                                $isSpmPage = true;
+                                            }
+                                        @endphp
+                                        @if($isSpmPage)
+                                            {{-- SPM (by category/type/slug or filename): only show iframe preview without header/download button --}}
+                                            <iframe src="{{ $pdf->getFileUrlAttribute() }}" 
+                                                    class="w-full border-2 border-gray-200 rounded-lg shadow-lg"
+                                                    style="height: 800px; min-height: 600px;">
+                                            </iframe>
+                                        @else
+                                            <div class="flex items-center justify-between mb-3">
+                                                <h3 class="text-lg font-bold text-gray-900">
+                                                    <i class="fas fa-file-pdf text-red-600 mr-2"></i>{{ $pdf->original_name }}
+                                                </h3>
+                                                <button type="button" onclick="openPdfPreview('{{ $pdf->getFileUrlAttribute() }}')"
+                                                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">
+                                                    <i class="fas fa-file-pdf mr-2"></i> Preview
+                                                </button>
+                                            </div>
+                                            <iframe src="{{ $pdf->getFileUrlAttribute() }}" 
+                                                    class="w-full border-2 border-gray-200 rounded-lg shadow-lg"
+                                                    style="height: 800px; min-height: 600px;">
+                                            </iframe>
+                                        @endif
                                     </div>
                                 @endforeach
                             </div>
@@ -129,18 +152,33 @@
                             <h3 class="text-lg font-bold text-gray-900 mb-4">📎 File Lampiran</h3>
                             <div class="space-y-3">
                                 @foreach ($page->attachments as $attachment)
-                                    <a href="{{ $attachment->getFileUrlAttribute() }}" download
-                                        class="w-full flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-600 rounded-lg hover:shadow-md transition-all text-left">
-                                        <div class="flex items-center flex-1">
+                                    @php $isPdf = strpos($attachment->mime_type, 'pdf') !== false; @endphp
+                                    @if($isPdf)
+                                        <button type="button" onclick="openPdfPreview('{{ $attachment->getFileUrlAttribute() }}')"
+                                            class="w-full flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-600 rounded-lg hover:shadow-md transition-all text-left">
+                                            <div class="flex items-center flex-1">
+                                                @php
+                                                    $mimeType = $attachment->mime_type;
+                                                    $icon = 'fas fa-file-pdf';
+                                                    $iconColor = 'text-red-600';
+                                                @endphp
+                                                <i class="{{ $icon }} {{ $iconColor }} text-2xl mr-4"></i>
+                                                <div class="min-w-0">
+                                                    <p class="text-sm font-semibold text-gray-900 truncate">{{ $attachment->original_name }}</p>
+                                                    <p class="text-xs text-gray-500">{{ round($attachment->file_size / 1024 / 1024, 2) }} MB</p>
+                                                </div>
+                                            </div>
+                                            <i class="fas fa-eye text-blue-600 text-lg ml-4 flex-shrink-0"></i>
+                                        </button>
+                                    @else
+                                        <a href="{{ $attachment->getFileUrlAttribute() }}" download
+                                            class="w-full flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-600 rounded-lg hover:shadow-md transition-all text-left">
                                             @php
                                                 $mimeType = $attachment->mime_type;
                                                 $icon = 'fas fa-file';
                                                 $iconColor = 'text-gray-500';
 
-                                                if (strpos($mimeType, 'pdf') !== false) {
-                                                    $icon = 'fas fa-file-pdf';
-                                                    $iconColor = 'text-red-600';
-                                                } elseif (strpos($mimeType, 'word') !== false || strpos($mimeType, 'document') !== false) {
+                                                if (strpos($mimeType, 'word') !== false || strpos($mimeType, 'document') !== false) {
                                                     $icon = 'fas fa-file-word';
                                                     $iconColor = 'text-blue-600';
                                                 } elseif (strpos($mimeType, 'spreadsheet') !== false || strpos($mimeType, 'excel') !== false) {
@@ -159,6 +197,7 @@
                                         </div>
                                         <i class="fas fa-download text-blue-600 text-lg ml-4 flex-shrink-0"></i>
                                     </a>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -166,9 +205,148 @@
 
                 @endif
             </div>
+            @php
+                $contentToRender = $page->content;
+                // For SPM page, remove any inline iframe embeds so attachments area controls PDF preview/layout
+                if (isset($page->slug) && $page->slug === 'spm') {
+                    $contentToRender = preg_replace('/<iframe.*?>.*?<\/iframe>/is', '', $contentToRender);
+                }
+            @endphp
             <div id="accordion-container" class="w-full max-w-6xl mx-auto px-6 md:px-12 lg:px-16 prose prose-lg max-w-none">
-                {!! $page->content !!}
+                {!! $contentToRender !!}
             </div>
+            <!-- Reusable PDF Preview Modal (Halal Center style) -->
+            <div id="pdfModal"
+                class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+                <div
+                    class="bg-white rounded-xl shadow-xl w-full max-w-5xl h-[90vh] relative overflow-hidden flex flex-col">
+                    <!-- Header dengan Close Button -->
+                    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">PDF Preview</h3>
+
+                        <div class="flex items-center gap-2">
+                            <button id="pdfDownloadBtn" type="button"
+                                class="hidden sm:inline-flex items-center px-3 py-1 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-download mr-2"></i>Save
+                            </button>
+                            <button id="pdfOpenBtn" onclick="openPdfInNewTab()"
+                                class="inline-flex items-center px-3 py-1 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                                <i class="fas fa-external-link-alt mr-2"></i>Open
+                            </button>
+                            <button onclick="closePdfPreview()"
+                                class="flex-shrink-0 inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PDF VIEWER -->
+                    <iframe id="pdfFrame" src="" class="flex-1 w-full" style="border: none;">
+                    </iframe>
+                </div>
+            </div>
+
+            <script>
+                let currentPdfUrl = null;
+                function openPdfPreview(url) {
+                    currentPdfUrl = url;
+                    const frame = document.getElementById('pdfFrame');
+                    frame.src = url + "#zoom=100";
+                    document.getElementById('pdfModal').classList.remove('hidden');
+
+                    const dl = document.getElementById('pdfDownloadBtn');
+                    const openBtn = document.getElementById('pdfOpenBtn');
+                    if (dl) {
+                        dl.classList.remove('hidden');
+                        dl.onclick = function (e) {
+                            e.preventDefault();
+                            downloadPdf();
+                        };
+                    }
+                    if (openBtn) {
+                        openBtn.dataset.url = url;
+                    }
+                }
+
+                function closePdfPreview() {
+                    currentPdfUrl = null;
+                    document.getElementById('pdfModal').classList.add('hidden');
+                    const frame = document.getElementById('pdfFrame');
+                    if (frame) frame.src = "";
+
+                    const dl = document.getElementById('pdfDownloadBtn');
+                    if (dl) {
+                        dl.classList.add('hidden');
+                        dl.onclick = null;
+                    }
+                }
+
+                function openPdfInNewTab() {
+                    const url = currentPdfUrl || document.getElementById('pdfOpenBtn').dataset.url;
+                    if (!url) return;
+                    window.open(url, '_blank', 'noopener');
+                }
+
+                async function downloadPdf() {
+                    const url = currentPdfUrl || document.getElementById('pdfOpenBtn').dataset.url;
+                    if (!url) return;
+                    try {
+                        const resp = await fetch(url, { method: 'GET', mode: 'cors' });
+                        if (!resp.ok) throw new Error('Network response was not ok');
+                        const blob = await resp.blob();
+                        const filename = (url.split('/').pop() || 'document.pdf').split('?')[0];
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        const a = document.createElement('a');
+                        a.href = blobUrl;
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 20000);
+                    } catch (err) {
+                        console.warn('Programmatic download failed, opening in new tab. Error:', err);
+                        window.open(url, '_blank', 'noopener');
+                    }
+                }
+
+                // Close modal if clicking on backdrop
+                document.addEventListener('click', function (e) {
+                    const modal = document.getElementById('pdfModal');
+                    if (!modal) return;
+                    if (!modal.classList.contains('hidden') && e.target === modal) {
+                        closePdfPreview();
+                    }
+                });
+                // Intercept clicks on PDF links inside dynamic content and open modal instead
+                document.addEventListener('DOMContentLoaded', function () {
+                    function handlePdfLinks(container) {
+                        if (!container) return;
+                        container.querySelectorAll('a[href]').forEach(function (a) {
+                            try {
+                                const href = a.getAttribute('href') || '';
+                                if (href.match(/\.pdf(\?|$)/i) || href.includes('/storage/pages/attachments/')) {
+                                    a.addEventListener('click', function (ev) {
+                                        ev.preventDefault();
+                                        openPdfPreview(href);
+                                    });
+                                }
+                            } catch (err) {
+                                // ignore malformed hrefs
+                            }
+                        });
+                    }
+
+                    // initial bind for content and attachments
+                    handlePdfLinks(document.getElementById('accordion-container'));
+                    // also bind for any attachment lists rendered elsewhere
+                    handlePdfLinks(document.querySelector('.max-w-6xl'));
+                });
+            </script>
         </div>
     </section>
 @endsection

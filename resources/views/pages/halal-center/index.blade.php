@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Halal Center - BBSPJIKP')
+@section('title', 'Halal Center')
 @section('description', 'Lembaga Pemeriksa Halal Balai Besar Standarisasi dan Pelayanan Jasa Industri Kulit, Karet dan Plastik')
 
 @section('content')
@@ -56,7 +56,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('halal.card_about_title') }}</h2>
+                            {{ __('halal.card_about_title') }}
+                        </h2>
                         <p class="text-gray-600">{{ __('halal.card_about_desc') }}</p>
                     </div>
                 </div>
@@ -72,7 +73,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('halal.card_services_title') }}</h2>
+                            {{ __('halal.card_services_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('halal.card_services_desc') }}</p>
                     </div>
                 </div>
@@ -123,7 +125,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('halal.card_faq_title') }}</h2>
+                            {{ __('halal.card_faq_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1  ">{{ __('halal.card_faq_desc') }}</p>
                     </div>
                 </div>

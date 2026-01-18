@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang Kami - BBSPJIKP')
-@section('description', 'Informasi lengkap tentang Balai Besar Standardisasi dan Pelayanan Jasa Industri Kulit, Plastik, dan Karet')
+@section('title', 'Tentang Kami')
+@section('description', 'Informasi lengkap mengenai lembaga dan tugasnya')
 
 @section('content')
     <!-- Hero Section with Background -->
@@ -59,7 +59,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('about.milestone_title') }}</h2>
+                            {{ __('about.milestone_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('about.milestone_desc') }}</p>
                     </div>
                 </div>
@@ -78,7 +79,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('about.brief_profile_title') }}</h2>
+                            {{ __('about.brief_profile_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('about.brief_profile_desc') }}</p>
                     </div>
                 </div>
@@ -97,7 +99,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('about.official_profile_title') }}</h2>
+                            {{ __('about.official_profile_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('about.official_profile_desc') }}</p>
                     </div>
                 </div>
@@ -135,7 +138,8 @@
                         </div>
                     </div>
                     <div class="p-6 flex flex-col">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('about.logo_meaning_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('about.logo_meaning_title') }}</h2>
                         <p class="text-gray-600">{{ __('about.logo_meaning_desc') }}</p>
                     </div>
                 </div>
@@ -151,7 +155,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">{{ __('about.contact_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                            {{ __('about.contact_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('about.contact_desc') }}</p>
                     </div>
                 </div>
@@ -166,7 +171,8 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-green-600">{{ __('about.testimonial_title') }}</h2>
+                        <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-green-600">
+                            {{ __('about.testimonial_title') }}</h2>
                         <p class="text-gray-600 flex-1">{{ __('about.testimonial_desc') }}</p>
                     </div>
                 </div>

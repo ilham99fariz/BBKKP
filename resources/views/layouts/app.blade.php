@@ -6,7 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')</title>
+    <title>
+        @hasSection('title')
+            @yield('title') - BBSPJIKKP
+        @else
+            BBSPJIKKP
+        @endif
+    </title>
     <meta name="description"
         content="@yield('description', 'Menyediakan layanan standardisasi dan pelayanan jasa industri berkualitas tinggi untuk mendukung perkembangan industri nasional')">
 
@@ -19,6 +25,11 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Favicon: primary .ico plus PNG fallback -->
+    <link rel="icon" href="{{ asset('images/logoicon.ico') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('images/logoicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('images/logo-full.png') }}" type="image/png">
 
     <!-- Alpine.js -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>

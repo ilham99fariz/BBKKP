@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang LPH - BBSPJIKP')
+@section('title', 'Tentang LPH')
 @section('description', 'Informasi mengenai Lembaga Pemeriksa Halal BBSPJIKP')
 
 @section('content')

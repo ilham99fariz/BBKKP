@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan LPH - BBSPJIKP')
+@section('title', 'Layanan LPH')
 @section('description', 'Layanan pemeriksaan dan audit kehalalan produk oleh LPH BBSPJIKP')
 
 @section('content')

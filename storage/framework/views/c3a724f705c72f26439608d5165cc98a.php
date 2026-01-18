@@ -1,6 +1,6 @@
 
 
-<?php $__env->startSection('title', 'Halal Center - BBSPJIKP'); ?>
+<?php $__env->startSection('title', 'Halal Center'); ?>
 <?php $__env->startSection('description', 'Lembaga Pemeriksa Halal Balai Besar Standarisasi dan Pelayanan Jasa Industri Kulit, Karet dan Plastik'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -58,7 +58,9 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('halal.card_about_title')); ?></h2>
+                            <?php echo e(__('halal.card_about_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600"><?php echo e(__('halal.card_about_desc')); ?></p>
                     </div>
                 </div>
@@ -74,7 +76,9 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('halal.card_services_title')); ?></h2>
+                            <?php echo e(__('halal.card_services_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1"><?php echo e(__('halal.card_services_desc')); ?></p>
                     </div>
                 </div>
@@ -128,7 +132,9 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            <?php echo e(__('halal.card_faq_title')); ?></h2>
+                            <?php echo e(__('halal.card_faq_title')); ?>
+
+                        </h2>
                         <p class="text-gray-600 flex-1  "><?php echo e(__('halal.card_faq_desc')); ?></p>
                     </div>
                 </div>

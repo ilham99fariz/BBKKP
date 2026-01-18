@@ -13,16 +13,23 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        // Hapus semua admin selain email target
-        Admin::where('email', '!=', 'admin@balaiindustri.go.id')->delete();
-
-        // Buat admin utama
+        // Pastikan admin utama dan admin berita ada
         Admin::updateOrCreate(
             ['email' => 'admin@balaiindustri.go.id'],
             [
                 'name' => 'Super Admin',
                 'password' => Hash::make('minda1937'),
                 'role' => 'superadmin',
+            ]
+        );
+
+        // Admin khusus untuk berita (role = media)
+        Admin::updateOrCreate(
+            ['email' => 'adminberitabbkkp@gmail.com'],
+            [
+                'name' => 'Admin Berita BBKKP',
+                'password' => Hash::make('mindanews02'),
+                'role' => 'media',
             ]
         );
     }

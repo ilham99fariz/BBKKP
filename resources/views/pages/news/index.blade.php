@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Berita - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
-@section('description', 'Berita dan update terbaru dari BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
+@section('title', 'Berita')
+@section('description', 'Berita dan update terbaru')
 
 @section('content')
     <!-- Page Header -->

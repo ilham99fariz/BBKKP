@@ -6,7 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Admin Dashboard - BALAI BESAR STANDARDISASI')</title>
+    <title>
+        @hasSection('title')
+            @yield('title') - BBSPJIKKP
+        @else
+            Admin Dashboard - BBSPJIKKP
+        @endif
+    </title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -23,6 +29,11 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon: primary .ico plus PNG fallback -->
+    <link rel="icon" href="{{ asset('images/logoicon.ico') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('images/logoicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('images/logo-full.png') }}" type="image/png">
 
     <style>
         [x-cloak] {
@@ -53,6 +64,11 @@
                 <h1 class="text-xl font-bold">Admin Panel</h1>
             </div>
 
+            {{-- Debug: tampilkan role saat ini (sementara) --}}
+            <div class="px-4 py-2">
+                <span class="text-xs text-gray-400">Role: {{ session('admin_role', 'unset') }}</span>
+            </div>
+
             <nav class="flex-1 overflow-y-auto mt-8 pb-8 scrollbar-hide" x-data="{ 
                 openMenus: {
                     layanan: {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'layanan') ? 'true' : 'false' }},
@@ -63,18 +79,11 @@
                 }
             }">
                 <div class="px-4 space-y-2">
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-tachometer-alt mr-3"></i>
-                        Dashboard
-                    </a>
-
                     @php
                         $adminRole = session('admin_role', 'superadmin');
                         $isMediaAdmin = $adminRole === 'media';
                     @endphp
                     @php
-                        // Unread messages count for sidebar badge
                         try {
                             $unreadMessages = \App\Models\ContactMessage::where('is_read', false)->count();
                         } catch (\Throwable $e) {
@@ -82,14 +91,61 @@
                         }
                     @endphp
 
-                    {{-- Pengaturan Menu --}}
-                    <a href="{{ route('admin.menu-items.index') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-bars mr-3"></i>
-                        Pengaturan Menu
-                    </a>
+                    @if($isMediaAdmin)
+                        <!-- Media dan Informasi (only for media admin) -->
+                        <div>
+                            <button @click="openMenus.mediaInformasi = !openMenus.mediaInformasi"
+                                class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi') || request()->routeIs('admin.news.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <div class="flex items-center">
+                                    <i class="fas fa-newspaper mr-3"></i>
+                                    <span>Media & Informasi</span>
+                                </div>
+                                <i class="fas fa-chevron-down text-xs transition-transform"
+                                    :class="{ 'rotate-180': openMenus.mediaInformasi }"></i>
+                            </button>
+                            <div x-show="openMenus.mediaInformasi" x-cloak class="ml-4 mt-1 space-y-1">
+                                <a href="{{ route('admin.news.index') }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-newspaper mr-2"></i>
+                                    Berita
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'publikasi']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'publikasi' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-book mr-2"></i>
+                                    Publikasi
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'pengumuman']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'pengumuman' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-bullhorn mr-2"></i>
+                                    Pengumuman
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'keterbukaan-informasi-publik']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'keterbukaan-informasi-publik' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-folder-open mr-2"></i>
+                                    Keterbukaan Informasi Publik
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-list mr-2"></i>
+                                    Semua
+                                </a>
+                            </div>
+                        </div>
+                    @else
+                        <!-- Full menu for non-media admins -->
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            Dashboard
+                        </a>
 
-                    @if(!$isMediaAdmin)
+                        {{-- Pengaturan Menu --}}
+                        <a href="{{ route('admin.menu-items.index') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-bars mr-3"></i>
+                            Pengaturan Menu
+                        </a>
+
                         <!-- Layanan -->
                         <div>
                             <button @click="openMenus.layanan = !openMenus.layanan"
@@ -152,6 +208,7 @@
                                     <i class="fas fa-book-reader mr-2"></i>
                                     Edukasi
                                 </a>
+
                                 <a href="{{ route('admin.page-content.index', ['type' => 'layanan']) }}"
                                     class="flex items-center px-4 py-2 text-xs rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'layanan' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
                                     <i class="fas fa-list mr-2"></i>
@@ -160,58 +217,61 @@
                             </div>
                         </div>
 
-                        @if(!$isMediaAdmin)
-                            <!-- Standar Pelayanan -->
-                            <div>
-                                <button @click="openMenus.standarPelayanan = !openMenus.standarPelayanan"
-                                    class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                                    <div class="flex items-center">
-                                        <i class="fas fa-clipboard-list mr-3"></i>
-                                        <span>Standar Pelayanan</span>
-                                    </div>
-                                    <i class="fas fa-chevron-down text-xs transition-transform"
-                                        :class="{ 'rotate-180': openMenus.standarPelayanan }"></i>
-                                </button>
-                                <div x-show="openMenus.standarPelayanan" x-cloak class="ml-4 mt-1 space-y-1">
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'standar-pelayanan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'standar-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-file-alt mr-2"></i>
-                                        Standar Pelayanan
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'maklumat-pelayanan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'maklumat-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-info-circle mr-2"></i>
-                                        Maklumat Pelayanan
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-layanan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'tarif-layanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-dollar-sign mr-2"></i>
-                                        Tarif Layanan
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-percepatan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'tarif-percepatan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-tachometer-alt mr-2"></i>
-                                        Tarif Percepatan
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'spm']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'spm' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-chart-line mr-2"></i>
-                                        SPM
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'survey-layanan-pelanggan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'survey-layanan-pelanggan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-poll mr-2"></i>
-                                        Survey Layanan Pelanggan
-                                    </a>
-                                    <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan']) }}"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
-                                        <i class="fas fa-list mr-2"></i>
-                                        Semua
-                                    </a>
+                        <!-- Standar Pelayanan (top-level) -->
+                        <div>
+                            <button @click="openMenus.standarPelayanan = !openMenus.standarPelayanan"
+                                class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt mr-3"></i>
+                                    <span>Standar Pelayanan</span>
                                 </div>
-                            </div>
+                                <i class="fas fa-chevron-down text-xs transition-transform"
+                                    :class="{ 'rotate-180': openMenus.standarPelayanan }"></i>
+                            </button>
+                            <div x-show="openMenus.standarPelayanan" x-cloak class="ml-4 mt-1 space-y-1">
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan' && !request('category') ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-list mr-2"></i>
+                                    Semua
+                                </a>
 
-                        @endif
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'standar-pelayanan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'standar-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-file-alt mr-2"></i>
+                                    Standar Pelayanan
+                                </a>
+
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'maklumat-pelayanan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'maklumat-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-book mr-2"></i>
+                                    Maklumat Pelayanan
+                                </a>
+
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-layanan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'tarif-layanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-receipt mr-2"></i>
+                                    Tarif Layanan
+                                </a>
+
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-percepatan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'tarif-percepatan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-bolt mr-2"></i>
+                                    Tarif Percepatan
+                                </a>
+
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'spm']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'spm' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-clipboard-check mr-2"></i>
+                                    SPM
+                                </a>
+
+                                <a href="{{ route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'survey-layanan-pelanggan']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'survey-layanan-pelanggan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-poll mr-2"></i>
+                                    Survey Layanan Pelanggan
+                                </a>
+                            </div>
+                        </div>
 
                         <!-- Media dan Informasi -->
                         <div>
@@ -253,10 +313,6 @@
                             </div>
                         </div>
 
-                        <!-- Kunjungan / Pesan (dipindah ke bawah Halal Center) -->
-                    @endif
-
-                    @if(!$isMediaAdmin)
                         <!-- Tentang Kami -->
                         <div>
                             <button @click="openMenus.tentangKami = !openMenus.tentangKami"
@@ -280,7 +336,7 @@
                                     Tonggak Sejarah
                                 </a>
                                 <a href="{{ route('admin.page-content.index', ['type' => 'tentang-kami', 'category' => 'profil-pejabat']) }}"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'profil-pejabat' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'profil-pejabat' ? 'bg_gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
                                     <i class="fas fa-user-tie mr-2"></i>
                                     Profil Pejabat
                                 </a>
@@ -301,9 +357,7 @@
                                 </a>
                             </div>
                         </div>
-                    @endif
 
-                    @if(!$isMediaAdmin)
                         <!-- Halal Center -->
                         <div>
                             <button @click="openMenus.halalCenter = !openMenus.halalCenter"
@@ -328,20 +382,18 @@
                                 </a>
                             </div>
                         </div>
-                    @endif
 
-                    <!-- Kunjungan / Pesan (di bawah Halal Center) -->
-                    <a href="{{ route('admin.messages.index') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.messages.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-envelope mr-3"></i>
-                        <span>Kunjungan / Pesan</span>
-                        @if($unreadMessages > 0)
-                            <span
-                                class="ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white">{{ $unreadMessages }}</span>
-                        @endif
-                    </a>
+                        <!-- Kunjungan / Pesan (di bawah Halal Center) -->
+                        <a href="{{ route('admin.messages.index') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.messages.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>Kunjungan / Pesan</span>
+                            @if($unreadMessages > 0)
+                                <span
+                                    class="ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white">{{ $unreadMessages }}</span>
+                            @endif
+                        </a>
 
-                    @if(!$isMediaAdmin)
                         <a href="{{ route('admin.testimonials.index') }}"
                             class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.testimonials.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
                             <i class="fas fa-quote-left mr-3"></i>
@@ -377,22 +429,14 @@
                             <i class="fas fa-poll-h mr-3"></i>
                             Survey layanan Pelanggan
                         </a>
+
+                        {{-- Slider Beranda --}}
+                        <a href="{{ route('admin.sliders.index') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.sliders.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-images mr-3"></i>
+                            Slider Beranda
+                        </a>
                     @endif
-
-                    {{-- Slider Beranda --}}
-                    <a href="{{ route('admin.sliders.index') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.sliders.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-images mr-3"></i>
-                        Slider Beranda
-                    </a>
-
-
-                    {{-- Pengaturan Website (OLD - Deprecated) --}}
-                    {{-- <a href="{{ route('admin.settings.index') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.settings.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-cog mr-3"></i>
-                        Pengaturan
-                    </a> --}}
                 </div>
             </nav>
         </div>

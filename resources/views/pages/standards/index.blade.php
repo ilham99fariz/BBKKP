@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('common.standards_title') . ' - BBSPJIKKP')
+@section('title', __('common.standards_title'))
 @section('description', __('common.standards_subtitle'))
 
 @section('content')
@@ -52,7 +52,8 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="{{ asset('images/standarpelayanan.png') }}" alt="{{ __('common.standards_card_standard_title') }}"
+                        <img src="{{ asset('images/standarpelayanan.png') }}"
+                            alt="{{ __('common.standards_card_standard_title') }}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
@@ -86,12 +87,14 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="{{ asset('images/tarifpelayanan.jpg') }}" alt="{{ __('common.standards_card_tariff_title') }}"
+                        <img src="{{ asset('images/tarifpelayanan.jpg') }}"
+                            alt="{{ __('common.standards_card_tariff_title') }}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.standards_card_tariff_title') }}</h2>
+                            {{ __('common.standards_card_tariff_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.standards_card_tariff_desc') }}</p>
                     </div>
                 </div>
@@ -102,12 +105,14 @@
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl flex flex-col h-full w-full">
                     <div class="h-48 overflow-hidden">
-                        <img src="{{ asset('images/tarifpercepatan.jpg') }}" alt="{{ __('common.standards_card_acceleration_title') }}"
+                        <img src="{{ asset('images/tarifpercepatan.jpg') }}"
+                            alt="{{ __('common.standards_card_acceleration_title') }}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.standards_card_acceleration_title') }}</h2>
+                            {{ __('common.standards_card_acceleration_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.standards_card_acceleration_desc') }}</p>
                     </div>
                 </div>
@@ -123,7 +128,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.standards_card_spm_title') }}</h2>
+                            {{ __('common.standards_card_spm_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.standards_card_spm_desc') }}</p>
                     </div>
                 </div>
@@ -139,7 +145,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('forms.survey_title') }}</h2>
+                            {{ __('forms.survey_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('forms.survey_description') }}</p>
                     </div>
                 </div>

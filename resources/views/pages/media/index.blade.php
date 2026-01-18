@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Media dan Informasi - BBSPJIKKP')
+@section('title', 'Media dan Informasi')
 @section('description', 'Kumpulan media dan informasi BBSPJIKKP: berita, publikasi, pengumuman, dan lain-lain')
 
 @section('content')
@@ -56,7 +56,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.media_card_public_info_title') }}</h2>
+                            {{ __('common.media_card_public_info_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.media_card_public_info_desc') }}
                         </p>
                     </div>
@@ -73,7 +74,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.media_card_news_title') }}</h2>
+                            {{ __('common.media_card_news_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.media_card_news_desc') }}</p>
                     </div>
                 </div>
@@ -89,7 +91,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.media_card_publication_title') }}</h2>
+                            {{ __('common.media_card_publication_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.media_card_publication_desc') }}</p>
                     </div>
                 </div>
@@ -105,13 +108,14 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('common.media_card_announcement_title') }}</h2>
+                            {{ __('common.media_card_announcement_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('common.media_card_announcement_desc') }}</p>
                     </div>
                 </div>
             </a>
             <!-- <a href="{{ route('media.index') }}" class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow opacity-0 pointer-events-none">
-                                                                                            <-- spacer to keep grid even on some breakpoints -->
+                                                                                                <-- spacer to keep grid even on some breakpoints -->
             <!-- </a> -->
 
         </div>

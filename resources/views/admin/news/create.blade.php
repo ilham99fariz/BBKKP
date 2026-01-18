@@ -19,45 +19,71 @@
                 @method('PUT')
             @endif
 
-            <!-- Title -->
+            <!-- Bilingual Editor: Indonesian / English -->
             <div class="mb-6">
-                <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
-                    Judul Berita <span class="text-red-500">*</span>
-                </label>
-                <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('title') border-red-500 @enderror"
-                    placeholder="Masukkan judul berita" required>
-                @error('title')
-                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                @enderror
-            </div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Konten Bahasa</label>
+                <div class="border border-gray-200 rounded-lg">
+                    <div class="flex border-b border-gray-200 bg-gray-50">
+                        <button type="button" class="px-4 py-2 text-sm font-medium"
+                            data-lang-tab="id">Indonesia</button>
+                        <button type="button" class="px-4 py-2 text-sm font-medium" data-lang-tab="en">English</button>
+                    </div>
 
-            <!-- Excerpt -->
-            <div class="mb-6">
-                <label for="excerpt" class="block text-sm font-medium text-gray-700 mb-2">
-                    Ringkasan/Excerpt <span class="text-red-500">*</span>
-                </label>
-                <textarea name="excerpt" id="excerpt" rows="3"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('excerpt') border-red-500 @enderror"
-                    placeholder="Ringkasan singkat berita (maks 200 karakter)"
-                    required>{{ old('excerpt', $news->excerpt ?? '') }}</textarea>
-                <p class="mt-1 text-xs text-gray-500">Ringkasan ini akan muncul di halaman utama berita</p>
-                @error('excerpt')
-                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                @enderror
-            </div>
+                    <div class="p-4 lang-panel" data-lang="id">
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Judul (ID) <span
+                                    class="text-red-500">*</span></label>
+                            <input type="text" name="title[id]" id="title_id"
+                                value="{{ old('title.id', ($news->title_translations['id'] ?? $news->title ?? '')) }}"
+                                class="w-full px-3 py-2 border rounded" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Slug (ID)</label>
+                            <input type="text" name="slug[id]" id="slug_id"
+                                value="{{ old('slug.id', ($news->slug_translations['id'] ?? $news->slug ?? '')) }}"
+                                class="w-full px-3 py-2 border rounded">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Ringkasan / Excerpt (ID) <span
+                                    class="text-red-500">*</span></label>
+                            <textarea name="excerpt[id]" id="excerpt_id" rows="3"
+                                class="w-full px-3 py-2 border rounded"
+                                required>{{ old('excerpt.id', ($news->excerpt_translations['id'] ?? $news->excerpt ?? '')) }}</textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Konten (ID) <span
+                                    class="text-red-500">*</span></label>
+                            <textarea name="content[id]" id="content_id" rows="8"
+                                class="w-full px-3 py-2 border rounded"
+                                required>{{ old('content.id', ($news->content_translations['id'] ?? $news->content ?? '')) }}</textarea>
+                        </div>
+                    </div>
 
-            <!-- Content -->
-            <div class="mb-6">
-                <label for="content" class="block text-sm font-medium text-gray-700 mb-2">
-                    Konten Berita <span class="text-red-500">*</span>
-                </label>
-                <textarea name="content" id="content" rows="10"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('content') border-red-500 @enderror"
-                    required>{{ old('content', $news->content ?? '') }}</textarea>
-                @error('content')
-                    <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                @enderror
+                    <div class="p-4 lang-panel hidden" data-lang="en">
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Title (EN)</label>
+                            <input type="text" name="title[en]" id="title_en"
+                                value="{{ old('title.en', ($news->title_translations['en'] ?? '')) }}"
+                                class="w-full px-3 py-2 border rounded">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Slug (EN)</label>
+                            <input type="text" name="slug[en]" id="slug_en"
+                                value="{{ old('slug.en', ($news->slug_translations['en'] ?? '')) }}"
+                                class="w-full px-3 py-2 border rounded">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Excerpt (EN)</label>
+                            <textarea name="excerpt[en]" id="excerpt_en" rows="3"
+                                class="w-full px-3 py-2 border rounded">{{ old('excerpt.en', ($news->excerpt_translations['en'] ?? '')) }}</textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700">Content (EN)</label>
+                            <textarea name="content[en]" id="content_en" rows="8"
+                                class="w-full px-3 py-2 border rounded">{{ old('content.en', ($news->content_translations['en'] ?? '')) }}</textarea>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Grid 2 Kolom: Author & Position -->
@@ -206,6 +232,43 @@
     }
 </script>
 
+<!-- Language tab + auto-slug script -->
+<script>
+    // tabs
+    document.querySelectorAll('[data-lang-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-lang-tab');
+            document.querySelectorAll('.lang-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelector(`.lang-panel[data-lang="${lang}"]`).classList.remove('hidden');
+        });
+    });
+
+    // Auto generate slug per locale when title typed
+    function slugify(text) {
+        return text.toString().toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^a-z0-9\-]/g, '')
+            .replace(/-+/g, '-')
+            .replace(/^-+|-+$/g, '');
+    }
+
+    const titleId = document.getElementById('title_id');
+    const slugId = document.getElementById('slug_id');
+    if (titleId && slugId) {
+        titleId.addEventListener('input', (e) => {
+            if (!slugId.value) slugId.value = slugify(e.target.value);
+        });
+    }
+
+    const titleEn = document.getElementById('title_en');
+    const slugEn = document.getElementById('slug_en');
+    if (titleEn && slugEn) {
+        titleEn.addEventListener('input', (e) => {
+            if (!slugEn.value) slugEn.value = slugify(e.target.value);
+        });
+    }
+</script>
+
 <!-- Optional: Rich Text Editor (TinyMCE or CKEditor) -->
 <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js"></script>
 <script>
@@ -218,102 +281,102 @@
 <script>
     let editorInstance;
 
-    ClassicEditor
+        ClassicEditor
         .create(document.querySelector('#content'), {
-        toolbar: {
-            items: [
-                'heading', '|',
-                'bold', 'italic', 'underline', 'strikethrough', '|',
-                'link', 'uploadImage', 'blockQuote', 'codeBlock', '|',
-                'bulletedList', 'numberedList', '|',
-                'outdent', 'indent', '|',
-                'alignment', '|',
-                'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|',
-                'insertTable', 'mediaEmbed', 'horizontalLine', '|',
-                'undo', 'redo', '|',
-                'sourceEditing'
-            ],
-            shouldNotGroupWhenFull: true
-        },
-        heading: {
-            options: [
-                { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
-                { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
-                { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
-                { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' },
-                { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' }
-            ]
-        },
-        fontSize: {
-            options: [
-                'tiny',
-                'small',
-                'default',
-                'big',
-                'huge'
-            ]
-        },
-        fontFamily: {
-            options: [
-                'default',
-                'Arial, Helvetica, sans-serif',
-                'Courier New, Courier, monospace',
-                'Georgia, serif',
-                'Lucida Sans Unicode, Lucida Grande, sans-serif',
-                'Tahoma, Geneva, sans-serif',
-                'Times New Roman, Times, serif',
-                'Trebuchet MS, Helvetica, sans-serif',
-                'Verdana, Geneva, sans-serif'
-            ]
-        },
-        image: {
-            toolbar: [
-                'imageStyle:inline',
-                'imageStyle:block',
-                'imageStyle:side',
-                '|',
-                'toggleImageCaption',
-                'imageTextAlternative',
-                '|',
-                'linkImage'
-            ]
-        },
-        table: {
-            contentToolbar: [
-                'tableColumn',
-                'tableRow',
-                'mergeTableCells',
-                'tableCellProperties',
-                'tableProperties'
-            ]
-        },
-        link: {
-            decorators: {
-                openInNewTab: {
-                    mode: 'manual',
-                    label: 'Open in a new tab',
-                    attributes: {
-                        target: '_blank',
-                        rel: 'noopener noreferrer'
+            toolbar: {
+                items: [
+                    'heading', '|',
+                    'bold', 'italic', 'underline', 'strikethrough', '|',
+                    'link', 'uploadImage', 'blockQuote', 'codeBlock', '|',
+                    'bulletedList', 'numberedList', '|',
+                    'outdent', 'indent', '|',
+                    'alignment', '|',
+                    'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|',
+                    'insertTable', 'mediaEmbed', 'horizontalLine', '|',
+                    'undo', 'redo', '|',
+                    'sourceEditing'
+                ],
+                shouldNotGroupWhenFull: true
+            },
+            heading: {
+                options: [
+                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
+                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
+                    { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' },
+                    { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' }
+                ]
+            },
+            fontSize: {
+                options: [
+                    'tiny',
+                    'small',
+                    'default',
+                    'big',
+                    'huge'
+                ]
+            },
+            fontFamily: {
+                options: [
+                    'default',
+                    'Arial, Helvetica, sans-serif',
+                    'Courier New, Courier, monospace',
+                    'Georgia, serif',
+                    'Lucida Sans Unicode, Lucida Grande, sans-serif',
+                    'Tahoma, Geneva, sans-serif',
+                    'Times New Roman, Times, serif',
+                    'Trebuchet MS, Helvetica, sans-serif',
+                    'Verdana, Geneva, sans-serif'
+                ]
+            },
+            image: {
+                toolbar: [
+                    'imageStyle:inline',
+                    'imageStyle:block',
+                    'imageStyle:side',
+                    '|',
+                    'toggleImageCaption',
+                    'imageTextAlternative',
+                    '|',
+                    'linkImage'
+                ]
+            },
+            table: {
+                contentToolbar: [
+                    'tableColumn',
+                    'tableRow',
+                    'mergeTableCells',
+                    'tableCellProperties',
+                    'tableProperties'
+                ]
+            },
+            link: {
+                decorators: {
+                    openInNewTab: {
+                        mode: 'manual',
+                        label: 'Open in a new tab',
+                        attributes: {
+                            target: '_blank',
+                            rel: 'noopener noreferrer'
+                        }
                     }
                 }
-            }
-        },
-        language: 'id',
-        placeholder: 'Tulis konten berita di sini...',
-        minHeight: '400px'
-    })
-        .then(editor => {
-            editorInstance = editor;
-            window.editor = editor;
-
-            console.log('CKEditor initialized successfully');
-
-            // Set min height
-            editor.editing.view.change(writer => {
-                writer.setStyle('min-height', '400px', editor.editing.view.document.getRoot());
-            });
+            },
+            language: 'id',
+            placeholder: 'Tulis konten berita di sini...',
+            minHeight: '400px'
         })
-        .catch(error => {
-            console.error('Error initializing CKEditor:', error);
-            alert('Gagal memuat editor. Silakan refresh halaman.');
+            .then(editor => {
+                editorInstance = editor;
+                window.editor = editor;
+
+                console.log('CKEditor initialized successfully');
+
+                // Set min height
+                editor.editing.view.change(writer => {
+                    writer.setStyle('min-height', '400px', editor.editing.view.document.getRoot());
+                });
+            })
+            .catch(error => {
+                console.error('Error initializing CKEditor:', error);
+                alert('Gagal memuat editor. Silakan refresh halaman.');

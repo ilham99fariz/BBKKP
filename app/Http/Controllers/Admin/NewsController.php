@@ -37,31 +37,62 @@ class NewsController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'excerpt' => 'required|string|max:500',
-            'content' => 'required|string',
+            'title.id' => 'required|string|max:255',
+            'title.en' => 'nullable|string|max:255',
+            'slug.id' => 'nullable|string|max:255',
+            'slug.en' => 'nullable|string|max:255',
+            'excerpt.id' => 'required|string|max:500',
+            'excerpt.en' => 'nullable|string|max:500',
+            'content.id' => 'required|string',
+            'content.en' => 'nullable|string',
             'author' => 'required|string|max:255',
-            'position' => 'nullable|integer|in:1,2,3',
+            'position' => 'nullable|integer|in:1,2,3,4',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
             'published_at' => 'required|date',
             'is_published' => 'boolean'
         ]);
 
-        // Generate slug from title
-        $validated['slug'] = Str::slug($validated['title']);
+        // Build translations arrays
+        $titleTranslations = [
+            'id' => $request->input('title.id'),
+            'en' => $request->input('title.en') ?: null,
+        ];
+        $slugTranslations = [
+            'id' => $request->input('slug.id') ?: Str::slug($request->input('title.id')),
+            'en' => $request->input('slug.en') ?: ($request->input('title.en') ? Str::slug($request->input('title.en')) : null),
+        ];
+        $excerptTranslations = [
+            'id' => $request->input('excerpt.id'),
+            'en' => $request->input('excerpt.en') ?: null,
+        ];
+        $contentTranslations = [
+            'id' => $request->input('content.id'),
+            'en' => $request->input('content.en') ?: null,
+        ];
+
+        $data = [
+            // keep legacy columns populated with Indonesian values for compatibility
+            'title' => $titleTranslations['id'],
+            'slug' => $slugTranslations['id'],
+            'excerpt' => $excerptTranslations['id'],
+            'content' => $contentTranslations['id'],
+            'title_translations' => $titleTranslations,
+            'slug_translations' => $slugTranslations,
+            'excerpt_translations' => $excerptTranslations,
+            'content_translations' => $contentTranslations,
+            'author' => $request->input('author'),
+            'position' => $request->input('position'),
+            'published_at' => $request->input('published_at'),
+            'is_published' => $request->has('is_published'),
+            'views' => 0,
+        ];
 
         // Handle image upload
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $request->file('image')->store('news', 'public');
         }
 
-        // Set is_published default value
-        $validated['is_published'] = $request->has('is_published');
-
-        // Initialize views counter
-        $validated['views'] = 0;
-
-        News::create($validated);
+        News::create($data);
 
         return redirect()->route('admin.news.index')
             ->with('success', 'Berita berhasil ditambahkan!');
@@ -81,20 +112,53 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'excerpt' => 'required|string|max:500',
-            'content' => 'required|string',
+            'title.id' => 'required|string|max:255',
+            'title.en' => 'nullable|string|max:255',
+            'slug.id' => 'nullable|string|max:255',
+            'slug.en' => 'nullable|string|max:255',
+            'excerpt.id' => 'required|string|max:500',
+            'excerpt.en' => 'nullable|string|max:500',
+            'content.id' => 'required|string',
+            'content.en' => 'nullable|string',
             'author' => 'required|string|max:255',
-            'position' => 'nullable|integer|in:1,2,3',
+            'position' => 'nullable|integer|in:1,2,3,4',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
             'published_at' => 'required|date',
             'is_published' => 'boolean'
         ]);
 
-        // Update slug if title changed
-        if ($validated['title'] !== $news->title) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
+        // Build translations arrays
+        $titleTranslations = [
+            'id' => $request->input('title.id'),
+            'en' => $request->input('title.en') ?: null,
+        ];
+        $slugTranslations = [
+            'id' => $request->input('slug.id') ?: Str::slug($request->input('title.id')),
+            'en' => $request->input('slug.en') ?: ($request->input('title.en') ? Str::slug($request->input('title.en')) : null),
+        ];
+        $excerptTranslations = [
+            'id' => $request->input('excerpt.id'),
+            'en' => $request->input('excerpt.en') ?: null,
+        ];
+        $contentTranslations = [
+            'id' => $request->input('content.id'),
+            'en' => $request->input('content.en') ?: null,
+        ];
+
+        $data = [
+            'title' => $titleTranslations['id'],
+            'slug' => $slugTranslations['id'],
+            'excerpt' => $excerptTranslations['id'],
+            'content' => $contentTranslations['id'],
+            'title_translations' => $titleTranslations,
+            'slug_translations' => $slugTranslations,
+            'excerpt_translations' => $excerptTranslations,
+            'content_translations' => $contentTranslations,
+            'author' => $request->input('author'),
+            'position' => $request->input('position'),
+            'published_at' => $request->input('published_at'),
+            'is_published' => $request->has('is_published'),
+        ];
 
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -102,13 +166,10 @@ class NewsController extends Controller
             if ($news->image) {
                 Storage::disk('public')->delete($news->image);
             }
-            $validated['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $request->file('image')->store('news', 'public');
         }
 
-        // Set is_published
-        $validated['is_published'] = $request->has('is_published');
-
-        $news->update($validated);
+        $news->update($data);
 
         return redirect()->route('admin.news.index')
             ->with('success', 'Berita berhasil diupdate!');
