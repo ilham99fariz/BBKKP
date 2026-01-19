@@ -211,39 +211,44 @@ class NewsController extends Controller
      */
     public function uploadImage(Request $request)
     {
-        $request->validate([
-            'upload' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
-        ]);
-
         try {
-            if ($request->hasFile('upload')) {
-                $image = $request->file('upload');
-                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $image->getClientOriginalName());
-                $path = $image->storeAs('news-content', $filename, 'public');
+            $request->validate([
+                'upload' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
+            ]);
 
-                $url = Storage::url($path);
-
-                // Format response yang diharapkan CKEditor 5 CKFinder upload adapter
-                return response()->json([
-                    'uploaded' => 1,
-                    'fileName' => $filename,
-                    'url' => $url,
-                ]);
+            if (!$request->hasFile('upload')) {
+                $CKEditorFuncNum = $request->get('CKEditorFuncNum', 1);
+                return $this->getCKEditorResponse($CKEditorFuncNum, '', 'Tidak ada file yang diupload.');
             }
 
-            return response()->json([
-                'uploaded' => 0,
-                'error' => [
-                    'message' => 'Tidak ada file yang diupload.',
-                ],
-            ], 400);
+            $image = $request->file('upload');
+            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $image->getClientOriginalName());
+            $path = $image->storeAs('news-content', $filename, 'public');
+            $url = Storage::url($path);
+            
+            $CKEditorFuncNum = $request->get('CKEditorFuncNum', 1);
+            
+            // CKEditor 4 callback format untuk filebrowserUploadUrl
+            return $this->getCKEditorResponse($CKEditorFuncNum, $url, '');
+            
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $CKEditorFuncNum = $request->get('CKEditorFuncNum', 1);
+            return $this->getCKEditorResponse($CKEditorFuncNum, '', 'File tidak valid. Pastikan file adalah gambar dengan ukuran maksimal 2MB.');
         } catch (\Exception $e) {
-            return response()->json([
-                'uploaded' => 0,
-                'error' => [
-                    'message' => 'Gagal mengupload gambar: ' . $e->getMessage(),
-                ],
-            ], 500);
+            $CKEditorFuncNum = $request->get('CKEditorFuncNum', 1);
+            return $this->getCKEditorResponse($CKEditorFuncNum, '', 'Gagal mengupload gambar: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Menghasilkan response CKEditor 4 yang sesuai
+     */
+    private function getCKEditorResponse($funcNum, $url, $message)
+    {
+        return response()->view('ckeditor-upload-response', [
+            'funcNum' => (int) $funcNum,
+            'url' => $url,
+            'message' => $message,
+        ])->header('Content-Type', 'text/html; charset=UTF-8');
     }
 }

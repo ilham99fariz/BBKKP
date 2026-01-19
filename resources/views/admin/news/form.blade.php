@@ -238,9 +238,17 @@
     <script>
         // Language tab switching and slug auto-generation
         document.addEventListener('DOMContentLoaded', function () {
-            // Tabs
+            // Global store for editor instances
+            const editors = {};
+
+            // Tabs - sync CKEditor content before switching tabs
             document.querySelectorAll('[data-lang-tab]').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    // Save current editor content before switching
+                    Object.values(editors).forEach(inst => {
+                        if (inst && inst.updateElement) inst.updateElement();
+                    });
+
                     const lang = btn.getAttribute('data-lang-tab');
                     document.querySelectorAll('.lang-panel').forEach(p => p.classList.add('hidden'));
                     document.querySelector(`.lang-panel[data-lang="${lang}"]`).classList.remove('hidden');
@@ -278,7 +286,6 @@
                 return;
             }
 
-            const editors = {};
             ['content_id', 'content_en'].forEach(id => {
                 if (document.getElementById(id)) {
                     try {
@@ -288,8 +295,28 @@
                             extraAllowedContent: '*(*);*{*}',
                             filebrowserUploadUrl: "{{ route('admin.news.upload-image') }}?_token={{ csrf_token() }}",
                             filebrowserUploadMethod: 'form',
+                            filebrowserImageUploadUrl: "{{ route('admin.news.upload-image') }}?_token={{ csrf_token() }}",
                             language: 'id',
-                            uiColor: '#f8f9fa'
+                            uiColor: '#f8f9fa',
+                            toolbar: [
+                                { name: 'document', items: ['Source', '-', 'Save', 'NewPage', 'ExportPdf', 'Preview', 'Print', '-', 'Templates'] },
+                                { name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll', '-', 'SpellChecker', 'Scayt'] },
+                                { name: 'forms', items: ['Form', 'Checkbox', 'Radio', 'TextField', 'Textarea', 'Select', 'Button', 'ImageButton', 'HiddenField'] },
+                                '/',
+                                { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'CopyFormatting', 'RemoveFormat'] },
+                                { name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', 'CreateDiv', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock', '-', 'BidiLtr', 'BidiRtl'] },
+                                { name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+                                { name: 'insert', items: ['Image', 'Flash', 'Table', '-', 'SpecialChar', 'Iframe'] },
+                                '/',
+                                { name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+                                { name: 'colors', items: ['TextColor', 'BGColor'] },
+                                { name: 'tools', items: ['Maximize', 'ShowBlocks'] },
+                            ],
+                            on: {
+                                instanceReady: function (evt) {
+                                    console.log('CKEditor ' + id + ' siap digunakan');
+                                }
+                            }
                         });
                     } catch (e) {
                         console.error('CKEditor init error for', id, e);
@@ -297,22 +324,29 @@
                 }
             });
 
-            // Form submit: update all editor elements and show loading
+            // Form submit: sync all editor content to textareas
             const form = document.querySelector('form');
             const submitBtn = document.getElementById('submitBtn');
             const btnText = document.getElementById('btnText');
             const btnLoading = document.getElementById('btnLoading');
 
             if (form) {
-                form.addEventListener('submit', function () {
+                form.addEventListener('submit', function (e) {
+                    // Update all CKEditor instances to sync content to hidden textareas
                     Object.values(editors).forEach(inst => {
-                        if (inst && inst.updateElement) inst.updateElement();
+                        if (inst && inst.updateElement) {
+                            inst.updateElement();
+                        }
                     });
-                    if (submitBtn) {
-                        submitBtn.disabled = true;
-                        if (btnText) btnText.classList.add('hidden');
-                        if (btnLoading) btnLoading.classList.remove('hidden');
-                    }
+
+                    // Small delay to ensure sync completes
+                    setTimeout(() => {
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            if (btnText) btnText.classList.add('hidden');
+                            if (btnLoading) btnLoading.classList.remove('hidden');
+                        }
+                    }, 50);
                 });
             }
         });
