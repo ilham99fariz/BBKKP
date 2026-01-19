@@ -18,24 +18,30 @@ class LanguageController extends Controller
         // Store locale in session
         Session::put('locale', $locale);
         
-        // If we're on a dynamic page, redirect to the localized slug
+        // If berada di halaman dinamis, arahkan ke judul sesuai locale
         $referrer = $request->header('referer');
-        if ($referrer && strpos($referrer, '/pages/') !== false) {
-            // Extract slug from the referrer URL
-            preg_match('/\/pages\/([^\/?\#]+)/', $referrer, $matches);
-            if (isset($matches[1])) {
-                $currentSlug = $matches[1];
+        if ($referrer) {
+            $path = parse_url($referrer, PHP_URL_PATH);
+            $segments = array_values(array_filter(explode('/', trim($path, '/'))));
+            $currentIdentifier = $segments[0] ?? null;
+
+            if ($currentIdentifier) {
+                // Decode URL jika mengandung encoding
+                $decodedIdentifier = urldecode($currentIdentifier);
                 
-                // Find the page by any slug variant
-                $page = DynamicPage::where('slug_id', $currentSlug)
-                    ->orWhere('slug_en', $currentSlug)
-                    ->orWhere('slug', $currentSlug)
+                // Cari halaman berdasarkan slug atau judul
+                $page = DynamicPage::where('slug_id', $decodedIdentifier)
+                    ->orWhere('slug_en', $decodedIdentifier)
+                    ->orWhere('slug', $decodedIdentifier)
+                    ->orWhere('title_id', $decodedIdentifier)
+                    ->orWhere('title_en', $decodedIdentifier)
+                    ->orWhere('title', $decodedIdentifier)
                     ->first();
-                
-                // If found, redirect to the localized slug
+
                 if ($page) {
-                    $localizedSlug = $page->{'slug_' . $locale} ?? $page->slug;
-                    return redirect()->route('pages.show', $localizedSlug);
+                    // Ambil judul sesuai locale yang dipilih
+                    $localizedTitle = $page->getTitleByLocale($locale);
+                    return redirect()->route('dynamic.page', $localizedTitle);
                 }
             }
         }

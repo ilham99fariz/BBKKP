@@ -4,6 +4,24 @@
 @section('description', 'Informasi lengkap mengenai lembaga dan tugasnya')
 
 @section('content')
+    @php
+        $locale = app()->getLocale();
+        // Ambil halaman berdasarkan judul default (slug sebagai identifier)
+        $slugKeys = ['tonggak-sejarah', 'profil-singkat', 'profil-pejabat', 'struktur-organisasi', 'makna-logo'];
+        $pages = \App\Models\DynamicPage::whereIn('slug', $slugKeys)
+            ->orWhereIn('slug_id', $slugKeys)
+            ->get()
+            ->keyBy(fn($p) => $p->slug ?: $p->slug_id);
+
+        // Helper untuk mendapatkan judul halaman sesuai locale
+        $getTitle = function ($key) use ($pages, $locale) {
+            $page = $pages[$key] ?? $pages->firstWhere('slug_id', $key);
+            if ($page) {
+                return $page->getTitleByLocale($locale) ?: $page->title;
+            }
+            return $key;
+        };
+    @endphp
     <!-- Hero Section with Background -->
     <div class="relative bg-gray-900">
         <!-- Background Image with Overlay -->
@@ -47,7 +65,7 @@
         <!-- Menu Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Tonggak Sejarah -->
-            <a href="{{ url('/tonggak-sejarah') }}" class="group">
+            <a href="{{ route('dynamic.page', $getTitle('tonggak-sejarah')) }}" class="group">
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl">
                     <div class="h-48 overflow-hidden">
@@ -67,7 +85,7 @@
             </a>
 
             <!-- Profil Singkat -->
-            <a href="{{ url('profil-singkat') }}" class="group">
+            <a href="{{ route('dynamic.page', $getTitle('profil-singkat')) }}" class="group">
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl">
                     <div class="h-48 overflow-hidden">
@@ -87,7 +105,7 @@
             </a>
 
             <!-- Profil Pejabat -->
-            <a href="{{ url('/profil-pejabat') }}" class="group">
+            <a href="{{ route('dynamic.page', $getTitle('profil-pejabat')) }}" class="group">
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl">
                     <div class="h-48 overflow-hidden">
@@ -107,7 +125,7 @@
             </a>
 
             <!-- Struktur Organisasi -->
-            <a href="{{ url('/struktur-organisasi') }}" class="group">
+            <a href="{{ route('dynamic.page', $getTitle('struktur-organisasi')) }}" class="group">
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl">
                     <div class="h-48 overflow-hidden">
@@ -127,7 +145,7 @@
             </a>
 
             <!-- Makna Logo -->
-            <a href="{{ url('/makna-logo') }}" class="group">
+            <a href="{{ route('dynamic.page', $getTitle('makna-logo')) }}" class="group">
                 <div
                     class="bg-white rounded-lg shadow-lg overflow-hidden transition-transform transform hover:translate-y-[-4px] hover:shadow-xl">
                     <div class="h-48 overflow-hidden">
@@ -139,7 +157,8 @@
                     </div>
                     <div class="p-6 flex flex-col">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('about.logo_meaning_title') }}</h2>
+                            {{ __('about.logo_meaning_title') }}
+                        </h2>
                         <p class="text-gray-600">{{ __('about.logo_meaning_desc') }}</p>
                     </div>
                 </div>
@@ -156,7 +175,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
-                            {{ __('about.contact_title') }}</h2>
+                            {{ __('about.contact_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('about.contact_desc') }}</p>
                     </div>
                 </div>
@@ -172,7 +192,8 @@
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <h2 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-green-600">
-                            {{ __('about.testimonial_title') }}</h2>
+                            {{ __('about.testimonial_title') }}
+                        </h2>
                         <p class="text-gray-600 flex-1">{{ __('about.testimonial_desc') }}</p>
                     </div>
                 </div>
