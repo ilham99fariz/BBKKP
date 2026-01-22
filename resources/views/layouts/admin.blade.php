@@ -50,7 +50,11 @@
         <div class="bg-gray-800 text-white w-64 fixed inset-y-0 left-0 z-50 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 flex flex-col"
             :class="{ '-translate-x-full': !sidebarOpen, 'translate-x-0': sidebarOpen }">
             <div class="flex items-center justify-center h-16 bg-gray-900 flex-shrink-0">
-                <h1 class="text-xl font-bold">Admin Panel</h1>
+                @php
+                    $adminRole = session('admin_role', 'superadmin');
+                    $panelTitle = ($adminRole === 'media') ? 'Admin Panel Berita' : 'Admin Panel';
+                @endphp
+                <h1 class="text-xl font-bold">{{ $panelTitle }}</h1>
             </div>
 
             <nav class="flex-1 overflow-y-auto mt-8 pb-8 scrollbar-hide" x-data="{ 
@@ -63,12 +67,6 @@
                 }
             }">
                 <div class="px-4 space-y-2">
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-tachometer-alt mr-3"></i>
-                        Dashboard
-                    </a>
-
                     @php
                         $adminRole = session('admin_role', 'superadmin');
                         $isMediaAdmin = $adminRole === 'media';
@@ -82,12 +80,60 @@
                         }
                     @endphp
 
-                    {{-- Pengaturan Menu --}}
-                    <a href="{{ route('admin.menu-items.index') }}"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
-                        <i class="fas fa-bars mr-3"></i>
-                        Pengaturan Menu
-                    </a>
+                    @if($isMediaAdmin)
+                        <!-- For media admins show only Media & Informasi -->
+                        <div>
+                            <button @click="openMenus.mediaInformasi = !openMenus.mediaInformasi"
+                                class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi') || request()->routeIs('admin.news.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <div class="flex items-center">
+                                    <i class="fas fa-newspaper mr-3"></i>
+                                    <span>Media & Informasi</span>
+                                </div>
+                                <i class="fas fa-chevron-down text-xs transition-transform"
+                                    :class="{ 'rotate-180': openMenus.mediaInformasi }"></i>
+                            </button>
+                            <div x-show="openMenus.mediaInformasi" x-cloak class="ml-4 mt-1 space-y-1">
+                                <a href="{{ route('admin.news.index') }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-newspaper mr-2"></i>
+                                    Berita
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'publikasi']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'publikasi' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-book mr-2"></i>
+                                    Publikasi
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'pengumuman']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'pengumuman' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-bullhorn mr-2"></i>
+                                    Pengumuman
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'keterbukaan-informasi-publik']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ request('category') == 'keterbukaan-informasi-publik' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-folder-open mr-2"></i>
+                                    Keterbukaan Informasi Publik
+                                </a>
+                                <a href="{{ route('admin.page-content.index', ['type' => 'media-informasi']) }}"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg {{ (request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white' }}">
+                                    <i class="fas fa-list mr-2"></i>
+                                    Semua
+                                </a>
+                            </div>
+                        </div>
+                    @else
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            Dashboard
+                        </a>
+
+                        {{-- Pengaturan Menu --}}
+                        <a href="{{ route('admin.menu-items.index') }}"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                            <i class="fas fa-bars mr-3"></i>
+                            Pengaturan Menu
+                        </a>
+                    @endif
 
                     @if(!$isMediaAdmin)
                         <!-- Layanan -->
