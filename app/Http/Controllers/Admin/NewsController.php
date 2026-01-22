@@ -38,8 +38,11 @@ class NewsController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
             'excerpt' => 'required|string|max:500',
+            'excerpt_en' => 'nullable|string|max:500',
             'content' => 'required|string',
+            'content_en' => 'nullable|string',
             'author' => 'required|string|max:255',
             'position' => 'nullable|integer|in:1,2,3',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
@@ -82,8 +85,11 @@ class NewsController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
             'excerpt' => 'required|string|max:500',
+            'excerpt_en' => 'nullable|string|max:500',
             'content' => 'required|string',
+            'content_en' => 'nullable|string',
             'author' => 'required|string|max:255',
             'position' => 'nullable|integer|in:1,2,3',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
@@ -146,43 +152,59 @@ class NewsController extends Controller
     }
 
     /**
-     * Handle image upload from CKEditor 5 (simpleUpload adapter)
+     * Handle image upload from CKEditor (supports v4 and v5)
      */
     public function uploadImage(Request $request)
     {
+        // CKEditor 4 & 5 both send 'upload' file field
         $request->validate([
-            'upload' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
+            'upload' => 'required|file|mimes:jpeg,png,jpg,gif,webp,svg|max:5120',
         ]);
 
         try {
-            if ($request->hasFile('upload')) {
-                $image = $request->file('upload');
-                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $image->getClientOriginalName());
-                $path = $image->storeAs('news-content', $filename, 'public');
-
-                $url = Storage::url($path);
-
-                // Format response yang diharapkan CKEditor 5 CKFinder upload adapter
-                return response()->json([
-                    'uploaded' => 1,
-                    'fileName' => $filename,
-                    'url' => $url,
-                ]);
+            if (!$request->hasFile('upload')) {
+                return $this->ckeditorErrorResponse($request, 'Tidak ada file yang diupload.');
             }
 
+            $image = $request->file('upload');
+            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $image->getClientOriginalName());
+            $path = $image->storeAs('news-content', $filename, 'public');
+            // Use asset() to build URL based on current request host to avoid APP_URL mismatch
+            $url = asset('storage/' . $path);
+
+            // If CKEditor 4 callback param exists, return JS snip
+            if ($request->has('CKEditorFuncNum')) {
+                return response("<script>window.parent.CKEDITOR.tools.callFunction({$request->input('CKEditorFuncNum')}, '{$url}', '');</script>")
+                    ->header('Content-Type', 'text/html; charset=utf-8');
+            }
+
+            // Otherwise, return CKEditor 5 JSON schema
             return response()->json([
-                'uploaded' => 0,
-                'error' => [
-                    'message' => 'Tidak ada file yang diupload.',
-                ],
-            ], 400);
+                'uploaded' => 1,
+                'fileName' => $filename,
+                'url' => $url,
+            ]);
         } catch (\Exception $e) {
-            return response()->json([
-                'uploaded' => 0,
-                'error' => [
-                    'message' => 'Gagal mengupload gambar: ' . $e->getMessage(),
-                ],
-            ], 500);
+            return $this->ckeditorErrorResponse($request, 'Gagal mengupload gambar: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Build error response for CKEditor 4 or 5
+     */
+    protected function ckeditorErrorResponse(Request $request, string $message)
+    {
+        if ($request->has('CKEditorFuncNum')) {
+            $funcNum = $request->input('CKEditorFuncNum');
+            return response("<script>window.parent.CKEDITOR.tools.callFunction({$funcNum}, '', '{$message}');</script>")
+                ->header('Content-Type', 'text/html; charset=utf-8');
+        }
+
+        return response()->json([
+            'uploaded' => 0,
+            'error' => [
+                'message' => $message,
+            ],
+        ], 400);
     }
 }

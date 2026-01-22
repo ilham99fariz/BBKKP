@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('forms.testimonial_title') . ' - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
+@section('title', __('forms.testimonial_title') . ' - BBSPJIKKP')
 @section('description', __('forms.testimonial_description'))
 
 @section('content')
@@ -84,11 +84,16 @@
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent @error('rating') border-red-500 @enderror"
                             required>
                             <option value="">{{ __('forms.testimonial_rating_select') }}</option>
-                            <option value="1" {{ old('rating') == '1' ? 'selected' : '' }}>{{ __('forms.testimonial_rating_1') }}</option>
-                            <option value="2" {{ old('rating') == '2' ? 'selected' : '' }}>{{ __('forms.testimonial_rating_2') }}</option>
-                            <option value="3" {{ old('rating') == '3' ? 'selected' : '' }}>{{ __('forms.testimonial_rating_3') }}</option>
-                            <option value="4" {{ old('rating') == '4' ? 'selected' : '' }}>{{ __('forms.testimonial_rating_4') }}</option>
-                            <option value="5" {{ old('rating') == '5' ? 'selected' : '' }}>{{ __('forms.testimonial_rating_5') }}</option>
+                            <option value="1" {{ old('rating') == '1' ? 'selected' : '' }}>
+                                {{ __('forms.testimonial_rating_1') }}</option>
+                            <option value="2" {{ old('rating') == '2' ? 'selected' : '' }}>
+                                {{ __('forms.testimonial_rating_2') }}</option>
+                            <option value="3" {{ old('rating') == '3' ? 'selected' : '' }}>
+                                {{ __('forms.testimonial_rating_3') }}</option>
+                            <option value="4" {{ old('rating') == '4' ? 'selected' : '' }}>
+                                {{ __('forms.testimonial_rating_4') }}</option>
+                            <option value="5" {{ old('rating') == '5' ? 'selected' : '' }}>
+                                {{ __('forms.testimonial_rating_5') }}</option>
                         </select>
                         @error('rating')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

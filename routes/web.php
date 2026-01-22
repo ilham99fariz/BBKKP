@@ -45,7 +45,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/layanan', 'pages.services.Layanan')->name('services.index');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
-Route::get('/berita/{news}', [NewsController::class, 'show'])->name('news.show');
+Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
 
 // Static index pages for parent menus
 Route::view('/standar-layanan', 'pages.standards.index')->name('standards.index');

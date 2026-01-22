@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')</title>
+    <title>@yield('title', 'BBSPJIKKP')</title>
     <meta name="description"
         content="@yield('description', 'Menyediakan layanan standardisasi dan pelayanan jasa industri berkualitas tinggi untuk mendukung perkembangan industri nasional')">
 
@@ -620,6 +620,104 @@
                             body.classList.add('active');
                         }
                     }
+                });
+            });
+        });
+    </script>
+
+    <!-- MODAL PREVIEW PDF GLOBAL -->
+    <div id="pdfModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-5xl h-[90vh] relative overflow-hidden flex flex-col">
+            <!-- Header dengan Close Button -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                <h3 id="pdfModalTitle" class="text-lg font-semibold text-gray-900">PDF Preview</h3>
+
+                <div class="flex items-center gap-2">
+                    <button id="pdfOpenBtn" onclick="openPdfInNewTab()"
+                        class="inline-flex items-center px-3 py-1 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm">
+                        <i class="fas fa-external-link-alt mr-2"></i>Open
+                    </button>
+                    <button onclick="closePdfPreview()"
+                        class="flex-shrink-0 inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PDF VIEWER -->
+            <iframe id="pdfFrame" src="" class="flex-1 w-full" style="border: none;">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        let currentPdfUrl = null;
+        let currentPdfName = null;
+
+        function openPdfPreview(url, filename = 'PDF Preview') {
+            currentPdfUrl = url;
+            currentPdfName = filename;
+            const frame = document.getElementById('pdfFrame');
+            const titleEl = document.getElementById('pdfModalTitle');
+
+            frame.src = url + "#zoom=100";
+            titleEl.textContent = filename;
+            document.getElementById('pdfModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const openBtn = document.getElementById('pdfOpenBtn');
+
+            if (openBtn) {
+                openBtn.dataset.url = url;
+            }
+        }
+
+        function closePdfPreview() {
+            currentPdfUrl = null;
+            currentPdfName = null;
+            document.getElementById('pdfModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            const frame = document.getElementById('pdfFrame');
+            if (frame) frame.src = "";
+        }
+
+        function openPdfInNewTab() {
+            const url = currentPdfUrl || document.getElementById('pdfOpenBtn').dataset.url;
+            if (!url) return;
+            window.open(url, '_blank', 'noopener');
+        }
+
+        // Close modal jika klik area gelap
+        document.getElementById('pdfModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closePdfPreview();
+            }
+        });
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closePdfPreview();
+            }
+        });
+
+        // Auto-convert semua link PDF menjadi preview
+        document.addEventListener('DOMContentLoaded', function () {
+            const pdfLinks = document.querySelectorAll('a[href*=".pdf"]');
+            pdfLinks.forEach(function (link) {
+                // Skip jika sudah ada onclick atau class khusus
+                if (link.hasAttribute('onclick') || link.classList.contains('no-preview')) {
+                    return;
+                }
+
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const url = this.href;
+                    const filename = this.textContent.trim() || url.split('/').pop();
+                    openPdfPreview(url, filename);
                 });
             });
         });

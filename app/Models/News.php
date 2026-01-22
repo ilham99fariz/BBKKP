@@ -12,9 +12,13 @@ class News extends Model
 
     protected $fillable = [
         'title',
+        'title_en',
         'slug',
+        'slug_en',
         'excerpt',
+        'excerpt_en',
         'content',
+        'content_en',
         'image',
         'is_published',
         'published_at',
@@ -39,11 +43,19 @@ class News extends Model
             if (empty($news->slug)) {
                 $news->slug = Str::slug($news->title);
             }
+
+            if (empty($news->slug_en) && !empty($news->title_en)) {
+                $news->slug_en = Str::slug($news->title_en);
+            }
         });
 
         static::updating(function ($news) {
             if ($news->isDirty('title') && empty($news->slug)) {
                 $news->slug = Str::slug($news->title);
+            }
+
+            if ($news->isDirty('title_en') && empty($news->slug_en) && !empty($news->title_en)) {
+                $news->slug_en = Str::slug($news->title_en);
             }
         });
     }
@@ -53,7 +65,43 @@ class News extends Model
      */
     public function getRouteKeyName()
     {
+        // Use localized slug matching handled in controller; default binding remains slug
         return 'slug';
+    }
+
+    /**
+     * Get localized field with fallback.
+     */
+    protected function getLocalizedValue(string $field, ?string $locale = null): ?string
+    {
+        $locale = $locale ?? app()->getLocale();
+        $localizedField = $field . '_' . $locale;
+
+        if (isset($this->{$localizedField}) && $this->{$localizedField}) {
+            return $this->{$localizedField};
+        }
+
+        return $this->{$field} ?? null;
+    }
+
+    public function getTitleByLocale(?string $locale = null): ?string
+    {
+        return $this->getLocalizedValue('title', $locale);
+    }
+
+    public function getContentByLocale(?string $locale = null): ?string
+    {
+        return $this->getLocalizedValue('content', $locale);
+    }
+
+    public function getExcerptByLocale(?string $locale = null): ?string
+    {
+        return $this->getLocalizedValue('excerpt', $locale);
+    }
+
+    public function getSlugByLocale(?string $locale = null): ?string
+    {
+        return $this->getLocalizedValue('slug', $locale);
     }
 
     /**

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
+@section('title', 'Beranda - BBSPJIKKP')
 @section('description',
     'Menyediakan layanan standardisasi dan pelayanan jasa industri berkualitas tinggi untuk
     mendukung perkembangan industri nasional')

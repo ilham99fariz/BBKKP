@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Berita - BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
-@section('description', 'Berita dan update terbaru dari BALAI BESAR STANDARDISASI DAN PELAYANAN JASA INDUSTRI KULIT, PLASTIK, DAN KARET')
+@section('title', isEnglish() ? 'News - BBSPJIKKP' : 'Berita - BBSPJIKKP')
+@section('description', isEnglish() ? 'Latest news and updates from BBSPJIKKP' : 'Berita dan update terbaru dari BBSPJIKKP')
 
 @section('content')
     <!-- Page Header -->
@@ -20,21 +20,21 @@
                     <li class="inline-flex items-center">
                         <a href="{{ route('home') }}" class="text-gray-300 hover:text-white flex items-center">
                             <i class="fas fa-home mr-2"></i>
-                            Beranda
+                            {{ isEnglish() ? 'Home' : 'Beranda' }}
                         </a>
                     </li>
                     <li>
                         <div class="flex items-center">
                             <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
                             <a href="{{ route('media.index') }}" class="text-gray-300 hover:text-white">
-                                Media dan informasi
+                                {{ isEnglish() ? 'Media & Information' : 'Media dan informasi' }}
                             </a>
                         </div>
                     </li>
                     <li aria-current="page">
                         <div class="flex items-center">
                             <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
-                            <span class="text-gray-300">Berita & Update</span>
+                            <span class="text-gray-300">{{ isEnglish() ? 'News & Updates' : 'Berita & Update' }}</span>
                         </div>
                     </li>
                 </ol>
@@ -42,9 +42,10 @@
 
             <!-- Header Text -->
             <div class="text-center pt-14 sm:pt-16">
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Berita & Update</h1>
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    {{ isEnglish() ? 'News & Updates' : 'Berita & Update' }}</h1>
                 <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    Kumpulan berita dan update terbaru dari BBSPJIKP
+                    {{ isEnglish() ? 'Latest news and updates from BBSPJIKKP' : 'Kumpulan berita dan update terbaru dari BBSPJIKP' }}
                 </p>
             </div>
         </div>
@@ -78,9 +79,9 @@
                             </div>
                             <h3 class="text-xl font-semibold text-gray-900 mb-3 line-clamp-2">{{ $article->title }}</h3>
                             <p class="text-gray-600 mb-4 line-clamp-3 flex-grow">{{ $article->excerpt }}</p>
-                            <a href="{{ route('news.show', $article) }}"
+                            <a href="{{ route('news.show', $article->getSlugByLocale()) }}"
                                 class="text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-200 inline-block">
-                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                                {{ isEnglish() ? 'Read More' : 'Baca Selengkapnya' }} <i class="fas fa-arrow-right ml-1"></i>
                             </a>
                         </div>
                     </div>
@@ -89,8 +90,10 @@
                         <div class="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-newspaper text-gray-400 text-3xl"></i>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Belum Ada Berita</h3>
-                        <p class="text-gray-600">Berita akan segera tersedia.</p>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                            {{ isEnglish() ? 'No News Yet' : 'Belum Ada Berita' }}</h3>
+                        <p class="text-gray-600">
+                            {{ isEnglish() ? 'News will be available soon.' : 'Berita akan segera tersedia.' }}</p>
                     </div>
                 @endforelse
             </div>

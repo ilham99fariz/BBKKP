@@ -68,15 +68,6 @@
                             <div class="mt-8 mb-8">
                                 @foreach ($pdfFiles as $pdf)
                                     <div class="mb-6">
-                                        <div class="flex items-center justify-between mb-3">
-                                            <h3 class="text-lg font-bold text-gray-900">
-                                                <i class="fas fa-file-pdf text-red-600 mr-2"></i>{{ $pdf->original_name }}
-                                            </h3>
-                                            <a href="{{ $pdf->getFileUrlAttribute() }}" target="_blank" 
-                                               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">
-                                                <i class="fas fa-download mr-2"></i> Download
-                                            </a>
-                                        </div>
                                         <iframe src="{{ $pdf->getFileUrlAttribute() }}" 
                                                 class="w-full border-2 border-gray-200 rounded-lg shadow-lg"
                                                 style="height: 800px; min-height: 600px;">
