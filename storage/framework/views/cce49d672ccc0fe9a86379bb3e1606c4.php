@@ -64,12 +64,6 @@
                 }
             }">
                 <div class="px-4 space-y-2">
-                    <a href="<?php echo e(route('admin.dashboard')); ?>"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
-                        <i class="fas fa-tachometer-alt mr-3"></i>
-                        Dashboard
-                    </a>
-
                     <?php
                         $adminRole = session('admin_role', 'superadmin');
                         $isMediaAdmin = $adminRole === 'media';
@@ -83,12 +77,20 @@
                         }
                     ?>
 
-                    
-                    <a href="<?php echo e(route('admin.menu-items.index')); ?>"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
-                        <i class="fas fa-bars mr-3"></i>
-                        Pengaturan Menu
-                    </a>
+                    <?php if(!$isMediaAdmin): ?>
+                        <a href="<?php echo e(route('admin.dashboard')); ?>"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.dashboard') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            Dashboard
+                        </a>
+
+                        
+                        <a href="<?php echo e(route('admin.menu-items.index')); ?>"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.menu-items.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <i class="fas fa-bars mr-3"></i>
+                            Pengaturan Menu
+                        </a>
+                    <?php endif; ?>
 
                     <?php if(!$isMediaAdmin): ?>
                         <!-- Layanan -->
@@ -161,101 +163,96 @@
                             </div>
                         </div>
 
-                        <?php if(!$isMediaAdmin): ?>
-                            <!-- Standar Pelayanan -->
-                            <div>
-                                <button @click="openMenus.standarPelayanan = !openMenus.standarPelayanan"
-                                    class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
-                                    <div class="flex items-center">
-                                        <i class="fas fa-clipboard-list mr-3"></i>
-                                        <span>Standar Pelayanan</span>
-                                    </div>
-                                    <i class="fas fa-chevron-down text-xs transition-transform"
-                                        :class="{ 'rotate-180': openMenus.standarPelayanan }"></i>
-                                </button>
-                                <div x-show="openMenus.standarPelayanan" x-cloak class="ml-4 mt-1 space-y-1">
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'standar-pelayanan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'standar-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-file-alt mr-2"></i>
-                                        Standar Pelayanan
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'maklumat-pelayanan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'maklumat-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-info-circle mr-2"></i>
-                                        Maklumat Pelayanan
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-layanan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'tarif-layanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-dollar-sign mr-2"></i>
-                                        Tarif Layanan
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-percepatan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'tarif-percepatan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-tachometer-alt mr-2"></i>
-                                        Tarif Percepatan
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'spm'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'spm' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-chart-line mr-2"></i>
-                                        SPM
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'survey-layanan-pelanggan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'survey-layanan-pelanggan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-poll mr-2"></i>
-                                        Survey Layanan Pelanggan
-                                    </a>
-                                    <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan'])); ?>"
-                                        class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                        <i class="fas fa-list mr-2"></i>
-                                        Semua
-                                    </a>
-                                </div>
-                            </div>
-
-                        <?php endif; ?>
-
-                        <!-- Media dan Informasi -->
+                        <!-- Standar Pelayanan -->
                         <div>
-                            <button @click="openMenus.mediaInformasi = !openMenus.mediaInformasi"
-                                class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi') || request()->routeIs('admin.news.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <button @click="openMenus.standarPelayanan = !openMenus.standarPelayanan"
+                                class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
                                 <div class="flex items-center">
-                                    <i class="fas fa-newspaper mr-3"></i>
-                                    <span>Media & Informasi</span>
+                                    <i class="fas fa-clipboard-list mr-3"></i>
+                                    <span>Standar Pelayanan</span>
                                 </div>
                                 <i class="fas fa-chevron-down text-xs transition-transform"
-                                    :class="{ 'rotate-180': openMenus.mediaInformasi }"></i>
+                                    :class="{ 'rotate-180': openMenus.standarPelayanan }"></i>
                             </button>
-                            <div x-show="openMenus.mediaInformasi" x-cloak class="ml-4 mt-1 space-y-1">
-                                <a href="<?php echo e(route('admin.news.index')); ?>"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request()->routeIs('admin.news.*') ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                    <i class="fas fa-newspaper mr-2"></i>
-                                    Berita
+                            <div x-show="openMenus.standarPelayanan" x-cloak class="ml-4 mt-1 space-y-1">
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'standar-pelayanan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'standar-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-file-alt mr-2"></i>
+                                    Standar Pelayanan
                                 </a>
-                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'publikasi'])); ?>"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'publikasi' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                    <i class="fas fa-book mr-2"></i>
-                                    Publikasi
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'maklumat-pelayanan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'maklumat-pelayanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    Maklumat Pelayanan
                                 </a>
-                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'pengumuman'])); ?>"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'pengumuman' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                    <i class="fas fa-bullhorn mr-2"></i>
-                                    Pengumuman
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-layanan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'tarif-layanan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-dollar-sign mr-2"></i>
+                                    Tarif Layanan
                                 </a>
-                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'keterbukaan-informasi-publik'])); ?>"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'keterbukaan-informasi-publik' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
-                                    <i class="fas fa-folder-open mr-2"></i>
-                                    Keterbukaan Informasi Publik
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'tarif-percepatan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'tarif-percepatan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-tachometer-alt mr-2"></i>
+                                    Tarif Percepatan
                                 </a>
-                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi'])); ?>"
-                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'spm'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'spm' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    SPM
+                                </a>
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan', 'category' => 'survey-layanan-pelanggan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'survey-layanan-pelanggan' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                    <i class="fas fa-poll mr-2"></i>
+                                    Survey Layanan Pelanggan
+                                </a>
+                                <a href="<?php echo e(route('admin.page-content.index', ['type' => 'standar-pelayanan'])); ?>"
+                                    class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'standar-pelayanan' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
                                     <i class="fas fa-list mr-2"></i>
                                     Semua
                                 </a>
                             </div>
                         </div>
-
-                        <!-- Kunjungan / Pesan (dipindah ke bawah Halal Center) -->
                     <?php endif; ?>
+
+                    <!-- Media dan Informasi -->
+                    <div>
+                        <button @click="openMenus.mediaInformasi = !openMenus.mediaInformasi"
+                            class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi') || request()->routeIs('admin.news.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <div class="flex items-center">
+                                <i class="fas fa-newspaper mr-3"></i>
+                                <span>Media & Informasi</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs transition-transform"
+                                :class="{ 'rotate-180': openMenus.mediaInformasi }"></i>
+                        </button>
+                        <div x-show="openMenus.mediaInformasi" x-cloak class="ml-4 mt-1 space-y-1">
+                            <a href="<?php echo e(route('admin.news.index')); ?>"
+                                class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request()->routeIs('admin.news.*') ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <i class="fas fa-newspaper mr-2"></i>
+                                Berita
+                            </a>
+                            <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'publikasi'])); ?>"
+                                class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'publikasi' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <i class="fas fa-book mr-2"></i>
+                                Publikasi
+                            </a>
+                            <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'pengumuman'])); ?>"
+                                class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'pengumuman' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <i class="fas fa-bullhorn mr-2"></i>
+                                Pengumuman
+                            </a>
+                            <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi', 'category' => 'keterbukaan-informasi-publik'])); ?>"
+                                class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e(request('category') == 'keterbukaan-informasi-publik' ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <i class="fas fa-folder-open mr-2"></i>
+                                Keterbukaan Informasi Publik
+                            </a>
+                            <a href="<?php echo e(route('admin.page-content.index', ['type' => 'media-informasi'])); ?>"
+                                class="flex items-center px-4 py-2 text-xs rounded-lg <?php echo e((request()->routeIs('admin.page-content.*') && request()->route('type') == 'media-informasi' && !request('category')) ? 'bg-gray-600 text-white' : 'text-gray-400 hover:bg-gray-700 hover:text-white'); ?>">
+                                <i class="fas fa-list mr-2"></i>
+                                Semua
+                            </a>
+                        </div>
+                    </div>
 
                     <?php if(!$isMediaAdmin): ?>
                         <!-- Tentang Kami -->
@@ -331,16 +328,17 @@
                         </div>
                     <?php endif; ?>
 
-                    <!-- Kunjungan / Pesan (di bawah Halal Center) -->
-                    <a href="<?php echo e(route('admin.messages.index')); ?>"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.messages.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
-                        <i class="fas fa-envelope mr-3"></i>
-                        <span>Kunjungan / Pesan</span>
-                        <?php if($unreadMessages > 0): ?>
-                            <span
-                                class="ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white"><?php echo e($unreadMessages); ?></span>
-                        <?php endif; ?>
-                    </a>
+                    <?php if(!$isMediaAdmin): ?>
+                        <!-- Kunjungan / Pesan (di bawah Halal Center) -->
+                        <a href="<?php echo e(route('admin.messages.index')); ?>"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.messages.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>Kunjungan / Pesan</span>
+                            <?php if($unreadMessages > 0): ?>
+                                <span
+                                    class="ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white"><?php echo e($unreadMessages); ?></span>
+                            <?php endif; ?>
+                        </a>
 
                     <?php if(!$isMediaAdmin): ?>
                         <a href="<?php echo e(route('admin.testimonials.index')); ?>"
@@ -380,12 +378,13 @@
                         </a>
                     <?php endif; ?>
 
-                    
-                    <a href="<?php echo e(route('admin.sliders.index')); ?>"
-                        class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.sliders.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
-                        <i class="fas fa-images mr-3"></i>
-                        Slider Beranda
-                    </a>
+                        
+                        <a href="<?php echo e(route('admin.sliders.index')); ?>"
+                            class="flex items-center px-4 py-2 text-sm font-medium rounded-lg <?php echo e(request()->routeIs('admin.sliders.*') ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'); ?>">
+                            <i class="fas fa-images mr-3"></i>
+                            Slider Beranda
+                        </a>
+                    <?php endif; ?>
 
 
                     
