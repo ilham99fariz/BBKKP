@@ -1,4 +1,4 @@
-FROM php:8.2-fpm
+    FROM php:8.3-fpm
 
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y \
     libxml2-dev \
     libssl-dev \
     libcurl4-openssl-dev \
-    libjpeg-dev \
     libpng-dev \
     zip \
     unzip \
@@ -18,8 +17,7 @@ RUN apt-get update && apt-get install -y \
     libmagickwand-dev \
     libmagickcore-dev \
     imagemagick \
-    imagemagick-doc \
-    pdftk \
+    pdftk-java \
     iputils-ping \
     git \
     curl \
@@ -46,7 +44,7 @@ WORKDIR /var/www/
 
 # Setup Nginx
 RUN rm /etc/nginx/sites-enabled/default
-COPY /docker/nginx/default.conf /etc/nginx/sites-available/default.conf
+COPY /docker/nginx/default.conf /etc/nginx/sites-enabled/default.conf
 
 # Copy Logrotate Configuration
 COPY /docker/logrotate/* /etc/logrotate.d/
@@ -65,6 +63,10 @@ COPY /docker/supervisor /etc/
 RUN mkdir -p /var/run/nginx /var/log/supervisor
 
 CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisord.conf"]
+
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg
+
+RUN docker-php-ext-install -j$(nproc) gd
 
 EXPOSE 3900
 
